@@ -1,0 +1,62 @@
+.savings-entry {
+  margin: 16px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #243b60;
+}
+.savings-head {
+  position: sticky;
+  top: -20px; /* Align with the top padding of the scrollable form. */
+  z-index: 1;
+  background: #fff;
+  padding-top: 4px;
+  border-bottom: 1px solid #dee6f2;
+}
+.savings-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #f1f5fd;
+  padding: 12px 0;
+  border-radius: 10px;
+}
+.savings-totals > div { padding: 0 16px; font-size: 11px; font-weight: 600; color: #4a5f82; }
+.savings-totals > div + div { border-left: 1px solid #d4e0f6; }
+.savings-totals output { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; color: #203f88; overflow-wrap: anywhere; }
+.savings-line {
+  display: grid;
+  grid-template-columns: 64px repeat(2, minmax(0,1fr));
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  font-weight: 600;
+}
+.savings-line > span:first-child { padding-left: 10px; }
+.savings-labels { color: #546581; font-size: 11px; padding-block: 12px 8px; }
+.savings-line input {
+  width: 100%;
+  min-width: 0;
+  border-radius: 7px;
+  min-height: 36px;
+  border: 1px solid #d5dfed;
+  padding: 7px 10px;
+  color: #1f3557;
+  font: inherit;
+  font-weight: 500;
+  scroll-margin-top: 145px;
+}
+.savings-line input:focus { outline: 2px solid #517bcf; outline-offset: 1px; }
+.savings-line[data-active="false"] { color: #8591a5; }
+.savings-line input:disabled { background: #f3f5f9; border-color: #edf0f5; cursor: not-allowed; }
+.month-comparison { text-align: center; }
+th.month-comparison small { display: block; margin-top: 4px; font-weight: 500; text-transform: none; white-space: nowrap; font-size: 10px; }
+.month-pair { font-variant-numeric: tabular-nums; }
+.month-divider, .month-empty { color: #8693a7; }
+.month-pair .met { color: #08774d; font-weight: 700; }
+.month-pair .short { color: #bd253c; font-weight: 700; }
+@media (max-width: 540px) {
+  .savings-line { gap: 7px; grid-template-columns: 42px repeat(2,minmax(0,1fr)); }
+  .savings-line > span:first-child { padding-left: 0; }
+  .savings-line input { padding: 8px 6px; }
+  .savings-totals > div { padding: 0 10px; }
+  .savings-totals output { font-size: 15px; }
+}

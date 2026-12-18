@@ -1,0 +1,47 @@
+name: cost-down-postgres
+services:
+  db:
+    image: cost-down-db:18
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    environment:
+      POSTGRES_DB: cost_down
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - login:/run/costdown
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d cost_down"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 60s
+  dashboard:
+    image: cost-down-web:pg18
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: cost_down
+      PGUSER: cost_down_app
+      PGPASSWORD_FILE: /run/costdown/app-password
+      COST_DOWN_HOST: 0.0.0.0
+      COST_DOWN_AUDIT: /app/data/audit
+      COST_DOWN_LEADER_WRITES: "true"
+    ports:
+      - "127.0.0.1:${COST_DOWN_LOCAL_PORT:-3001}:3001"
+    volumes:
+      - audit:/app/data
+      - login:/run/costdown:ro
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  pgdata:
+  login:
+  audit:

@@ -1,0 +1,151 @@
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chart-body { min-width: 0; padding: 4px 18px 16px 12px; }
+
+
+.chart-tooltip {
+  min-width: 180px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #14213d1f;
+  font-size: 12px;
+  color: #172033;
+}
+.chart-tooltip dl { display: grid; grid-template-columns: auto auto; gap: 4px 16px; margin: 8px 0 0; }
+.chart-tooltip dt { color: #5b6679; }
+.chart-tooltip dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.savings-view-toggle {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: #f0f3f9;
+  border-radius: 8px;
+}
+.savings-view-toggle button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #46526a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.savings-view-toggle button[aria-pressed="true"] {
+  background: #fff;
+  color: #1f4296;
+  box-shadow: 0 1px 3px #23385b26;
+}
+
+.savings-month-filter {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0 22px 12px;
+  padding: 10px 14px 14px;
+  border: 1px solid #e3e9f2;
+  border-radius: 10px;
+  background: #f8faff;
+}
+.savings-month-filter legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.month-toolbar, .month-label, .month-actions {
+  display: flex;
+  align-items: center;
+}
+.month-toolbar { justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.month-label { gap: 7px; font-size: 12px; font-weight: 650; color: #263951; }
+.month-label svg { color: #4566a2; }
+.month-label span { font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; color: #526784; }
+.month-actions { margin-left: auto; }
+.month-actions::before { content: ''; order: 1; width: 1px; height: 13px; background: #d9e1ef; }
+.month-actions button {
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2856b3;
+}
+.month-actions button:last-child { order: 2; }
+.month-actions button:disabled { opacity: 1; color: #78869e; }
+.month-actions button:enabled:hover { background: #e9f0ff; }
+.month-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+.savings-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 4px;
+  min-height: 34px;
+  border: 1px solid #d8e0eb;
+  border-radius: 7px;
+  background: #fff;
+  color: #52617b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.savings-month[aria-pressed="true"] { background: #e8efff; border-color: #b8cdf9; color: #204da9; }
+.savings-month[aria-pressed="false"] svg { display: none; }
+.savings-month:hover { border-color: #628bd9; background: #f1f5ff; }
+.savings-month[aria-pressed="true"]:hover { background: #dce8ff; }
+.savings-month-filter button:focus-visible,
+.savings-view-toggle button:focus-visible { outline: 2px solid #345fd0; outline-offset: 2px; }
+@container (max-width: 875px) {
+  .month-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@container (max-width: 430px) {
+  .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .savings-month { min-height: 38px; }
+  .month-actions button { padding: 7px 6px; }
+}
+@container (max-width: 260px) {
+  .month-label svg { display: none; }
+  .month-label { gap: 4px; }
+}
+
+.savings-legend { margin: 0; padding: 0 22px 16px; text-align: center; font-size: 12px; color: #4a5568; }
+
+.variance { position: relative; min-width: 0; }
+.variance-scroll { overflow-x: auto; }
+.variance svg { display: block; margin-inline: auto; font-size: 12px; fill: #1c1c1c; }
+.variance-row { font-weight: 600; }
+.variance-axis { stroke: #3d3d3d; stroke-width: 1; }
+.variance-hit { fill: transparent; }
+.variance-item { outline: none; }
+.variance-item:hover .variance-hit { fill: #5b6f9914; }
+.variance-item:focus-visible .variance-hit { stroke: #345fd0; stroke-width: 2; }
+.variance-stem { stroke-width: 5; }
+.variance-stem.good { stroke: #8cc63f; }
+.variance-stem.bad { stroke: #ee3206; }
+.variance-stem.even { stroke: #8a8a8a; }
+.variance-dot { fill: #111; }
+.variance-actual { fill: #404040; }
+.variance-gap.good { fill: #8cc63f; }
+.variance-gap.bad { fill: #ee3206; }
+.variance-gap.even { fill: none; }
+.variance-percent, .variance-value, .variance-chip-text, .variance-name { text-anchor: middle; }
+.variance-percent { font-style: italic; }
+.variance-chip { fill: #5e5e5e; }
+.variance-chip-text { fill: #fff; font-weight: 600; }
+.variance-name { font-size: 11px; }
+.variance-tooltip { position: absolute; top: 120px; width: 190px; pointer-events: none; z-index: 2; }
+
+.savings-note { margin: 0 22px 14px; }
+
+@media (max-width: 600px) {
+  .chart-body { padding-inline: 4px 8px; }
+  .savings-month-filter { margin-inline: 14px; }
+  .savings-legend { padding-inline: 14px; }
+  .savings-note { margin-inline: 14px; }
+}
+
+/* The app font has no italic loaded, so use one that does. */
+.variance-percent { font-family: Arial, sans-serif; }

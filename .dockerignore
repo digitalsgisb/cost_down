@@ -1,0 +1,21 @@
+# Only send build inputs. Keep local database files, credentials and logs off the image.
+**
+!package.json
+!package-lock.json
+!front/
+front/**
+!front/package.json
+!front/package-lock.json
+!front/index.html
+!front/*.config.js
+!front/src/
+!front/src/**
+!db/
+db/**
+!db/create_database.sql
+!server/
+server/**
+!server/*.js
+server/local.js
+!db/app-role.sql
+!db/start-postgres.sh

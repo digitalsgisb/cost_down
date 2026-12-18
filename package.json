@@ -1,0 +1,21 @@
+{
+  "name": "cost-down",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server/index.js",
+    "create-admin": "node --env-file=.env server/create_admin.js",
+    "build": "npm --prefix front run build",
+    "start:local": "node server/local.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

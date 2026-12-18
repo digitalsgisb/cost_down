@@ -1,0 +1,7 @@
+FROM postgres:18-bookworm
+COPY db/create_database.sql /docker-entrypoint-initdb.d/10-schema.sql
+COPY db/app-role.sql /docker-entrypoint-initdb.d/20-app-role.sql
+COPY db/start-postgres.sh /usr/local/bin/cost-down-db
+RUN sed -i 's/\r$//' /usr/local/bin/cost-down-db && chmod 755 /usr/local/bin/cost-down-db
+ENTRYPOINT ["/usr/local/bin/cost-down-db"]
+CMD ["postgres"]
