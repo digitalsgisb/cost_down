@@ -57,7 +57,6 @@ export function SignIn({ onSignedIn, notice }) {
           <img className="signin-form-logo" src={logo} alt="" width="52" height="52" />
           <p className="signin-eyebrow">Cost Down</p>
           <h1>Welcome back</h1>
-          <p className="signin-subtitle">Sign in to your internal workspace.</p>
           {notice && <p className="signin-notice" role="status">{notice}</p>}
 
           <label>
@@ -75,7 +74,6 @@ export function SignIn({ onSignedIn, notice }) {
           <button disabled={busy}>
             {busy ? 'Signing in…' : <>Sign in <ArrowRight size={18} aria-hidden="true" /></>}
           </button>
-          <p className="signin-footnote">Private workspace · Cost Down</p>
         </form>
       </section>
     </main>

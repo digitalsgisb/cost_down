@@ -28,8 +28,7 @@
 .signin-form { display: flex; flex-direction: column; width: 100%; max-width: 365px; color: #15213a; }
 .signin-form-logo { display: none; }
 .signin-form .signin-eyebrow { color: #12305c; }
-.signin-form h1 { margin: 22px 0 0; font-size: 30px; letter-spacing: -.6px; color: #15213a; }
-.signin-subtitle { margin: 16px 0 34px; font-size: 14px; color: #657084; }
+.signin-form h1 { margin: 22px 0 30px; font-size: 30px; letter-spacing: -.6px; color: #15213a; }
 .signin-form label { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; font-size: 13px; font-weight: 700; color: #2c3850; }
 .signin-form input {
   width: 100%; min-height: 45px; padding: 11px 14px; font-size: 14px; color: #15213a;
@@ -44,7 +43,6 @@
 .signin-notice, .signin-error { padding: 11px 13px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
 .signin-notice { margin: -12px 0 22px; background: #ebf3ff; color: #2b5d9b; }
 .signin-error { margin: -6px 0 18px; background: #fff0f1; color: #b53a46; }
-.signin-footnote { margin-top: 28px; text-align: center; font-size: 11px; color: #7b8598; }
 
 /* On narrow screens there is only room for the form. */
 @media (max-width: 850px) {
