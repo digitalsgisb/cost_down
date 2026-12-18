@@ -55,7 +55,7 @@ function App({onSignOut}){const[confirmedCatalog,setCatalog]=useState(defaultCat
  const reportingDate=today();
  const reportingYear=Number(reportingDate.slice(0,4));
  const rows=records.filter(r=>Number(r.savingYear||String(r.start||today()).slice(0,4))===reportingYear);
- const load=async()=>{setLoading(true);try{const [data,me,lists]=await Promise.all([readActivities(),readIdentity(),readCatalog()]);setCatalog(lists);setIdentity(me);setRows(data);setMessage(`Connected to PostgreSQL: ${data.length} activities loaded.`)}catch(e){setMessage(e.message)}finally{setLoading(false)}};
+ const load=async()=>{setLoading(true);try{const [data,me,lists]=await Promise.all([readActivities(),readIdentity(),readCatalog()]);setCatalog(lists);setIdentity(me);setRows(data);setMessage('')}catch(e){setMessage(e.message)}finally{setLoading(false)}};
  useEffect(()=>{load();},[]);
  const disconnect=()=>{void signOut();onSignOut();};
  const projectCatalog = lists => {
