@@ -34,7 +34,7 @@ services:
       COST_DOWN_AUDIT: /app/data/audit
       COST_DOWN_LEADER_WRITES: "true"
     ports:
-      - "127.0.0.1:${COST_DOWN_LOCAL_PORT:-3001}:3001"
+      - "127.0.0.1:${COST_DOWN_LOCAL_PORT:-3002}:3001"
     volumes:
       - audit:/app/data
       - login:/run/costdown:ro

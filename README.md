@@ -13,7 +13,7 @@ Start Docker Desktop with Linux containers. From PowerShell in `cost_down_new` r
 
     docker compose up -d --build --wait
 
-Open [Cost Down](http://127.0.0.1:3001). Run the same command to rebuild after
+Open [Cost Down](http://127.0.0.1:3002). Run the same command to rebuild after
 editing the project. Close the terminal once both containers are healthy.
 
 The current installation keeps the accounts and data migrated from the
@@ -25,7 +25,7 @@ and no accounts. On a clean installation create the first administrator with
 | Task | Command |
 | --- | --- |
 | Check status | `docker compose ps` |
-| Test a read from the activity table | `Invoke-RestMethod http://127.0.0.1:3001/api/health` |
+| Test a read from the activity table | `Invoke-RestMethod http://127.0.0.1:3002/api/health` |
 | Check database version | `docker compose exec db psql -U postgres -d cost_down -c "SELECT version();"` |
 | View logs | `docker compose logs --tail 50` |
 | Stop | `docker compose stop` |
@@ -82,7 +82,7 @@ on another PC do not appear on this server.
 ### Optional development modes
 
 `npm ci`, `npm --prefix front ci` and `npm run build` prepare a local Node.js 22+
-development environment. Stop the Docker dashboard before reusing port 3001.
+development environment. Native development uses port 3001 by default. Docker publishes the dashboard on port 3002.
 `npm start` uses the separate PostgreSQL connection in `.env`. The legacy
 `npm run start:local` command still uses PGlite under
 `%LOCALAPPDATA%\CostDownLocal` for development. Docker excludes that dependency.
