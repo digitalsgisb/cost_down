@@ -29,7 +29,7 @@ export function ActivityView({ row, status, close }) {
       onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <header>
         <div>
-          <span className="view-code">View activity · {row.id}</span>
+          <span className="view-code">View activity</span>
           {status}
         </div>
         <button type="button" aria-label="Close activity details" onClick={close}><X size={20}/></button>

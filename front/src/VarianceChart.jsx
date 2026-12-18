@@ -3,7 +3,7 @@ import { SavingsTooltip, money } from './chartUtils';
 
 // Variance chart: percentage pins on top, actual columns with the gap to plan below.
 const GUTTER = 108;         // room for the row labels on the left
-const MIN_SLOT = 68;        // narrower than this and the chart scrolls sideways
+const MIN_SLOT = 82;        // narrower than this and the chart scrolls sideways
 const HEIGHT = 440;
 const PIN_ZERO = 78;        // baseline of the percentage pins
 const PIN_REACH = 48;       // longest pin
@@ -73,6 +73,8 @@ export function VarianceChart({ data }) {
             const hasData = d.actual > 0 || d.target > 0;
             const labelInside = solid >= 24;
             const actualText = short.format(d.actual);
+            // A combined bar can make individual bars too short for the amount.
+            const chipY = labelInside ? BAR_BASE - solid / 2 : BAR_BASE - total - 12;
             return (
               <g key={d.name} className="variance-item" tabIndex="0" role="img"
                 aria-label={`${d.label}: actual ${money(d.actual)}, plan ${money(d.target)}, variance ${money(d.gap)}`
@@ -97,16 +99,13 @@ export function VarianceChart({ data }) {
                   y={BAR_BASE - total} width={d.gap > 0 ? barWidth * 0.86 : barWidth} height={total - solid} />
 
                 {hasData && (
-                  <text className="variance-value" x={centre} y={BAR_BASE - total - 7}>
-                    {signed(d.gap, short.format(Math.abs(d.gap)))}
-                    {!labelInside && ` (Actual ${actualText})`}
-                  </text>
-                )}
-                {labelInside && (
                   <>
+                    <text className="variance-value" x={centre} y={labelInside ? BAR_BASE - total - 7 : chipY - 15}>
+                      {signed(d.gap, short.format(Math.abs(d.gap)))}
+                    </text>
                     <rect className="variance-chip" x={centre - (actualText.length * 7 + 8) / 2}
-                      y={BAR_BASE - solid / 2 - 10} width={actualText.length * 7 + 8} height="20" rx="4" />
-                    <text className="variance-chip-text" x={centre} y={BAR_BASE - solid / 2 + 4}>{actualText}</text>
+                      y={chipY - 10} width={actualText.length * 7 + 8} height="20" rx="4" />
+                    <text className="variance-chip-text" x={centre} y={chipY + 4}>{actualText}</text>
                   </>
                 )}
 

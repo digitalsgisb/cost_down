@@ -201,7 +201,7 @@ function App({onSignOut}){const[confirmedCatalog,setCatalog]=useState(defaultCat
  </>}
  </div></main>
  {deleting&&<AdminDeleteDialog type="activity" label={deleting.item}
-  description={deleting.id+' · '+deleting.department+'. This permanently deletes the activity and all its monthly savings. This cannot be undone.'}
+  description={deleting.department+'. This permanently deletes the activity and all its monthly savings. This cannot be undone.'}
   onCancel={()=>setDeleting(null)} onDelete={confirmDeletion}/>}
  {editing&&(editing._original&&!canEditRow(user,editing)
   ? <ActivityView row={editing} status={tag(editing.status)} close={closeEditor}/>
@@ -272,7 +272,7 @@ function ActivityTable({data,onEdit,canEdit,onDelete,canDelete,showDates=false,b
     <tbody>
      {data.length ? data.map(r=>(
       <tr key={r.id}>
-       <td><b>{r.item}</b><ActivityImage value={r.image}/><small>{r.id} • {label('categories',r.category)}</small></td>
+       <td><b>{r.item}</b><ActivityImage value={r.image}/><small>{label('categories',r.category)}</small></td>
        <td>{label('departments',r.department)}<small>{r.pic}</small></td>
        <td>{r.area||'-'}</td>
        <td className="month-comparison">
@@ -289,7 +289,7 @@ function ActivityTable({data,onEdit,canEdit,onDelete,canDelete,showDates=false,b
        <td className="activity-actions">
         <div>
          <button className="text-button" disabled={busy} onClick={()=>onEdit(r)}>{canEdit(r)?'Edit':'View'}</button>
-         {canDelete(r)&&<DeleteButton label={'Delete activity '+r.item+' ('+r.id+')'}
+         {canDelete(r)&&<DeleteButton label={'Delete activity '+r.item+' ('+r.department+')'}
           disabled={busy} onClick={()=>onDelete(r)}/>}
         </div>
        </td>
@@ -343,7 +343,7 @@ function Editor({row,close,onSave,user,loading,error}){
    )}
   </label>
  );
- return <div className="modal-bg" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><form role="dialog" aria-modal="true" aria-label="Activity details" className="modal" onSubmit={e=>{e.preventDefault();if(!form.item.trim())return;onSave(monthlySavings({...form,pic:automaticPic||form.pic,updated:today()}))}}><div className="modal-head"><div><small>{!exists?'CREATE NEW ACTIVITY':editable?'EDIT EXISTING ACTIVITY':'VIEW ACTIVITY'}</small><h2>{exists?form.id:'New Cost Down Item'}</h2></div><button type="button" onClick={close}><X/></button></div><div className="modal-body">{error&&<p className="notice" role="alert">{error}</p>}
+ return <div className="modal-bg" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><form role="dialog" aria-modal="true" aria-label="Activity details" className="modal" onSubmit={e=>{e.preventDefault();if(!form.item.trim())return;onSave(monthlySavings({...form,pic:automaticPic||form.pic,updated:today()}))}}><div className="modal-head"><div><small>{!exists?'CREATE NEW ACTIVITY':editable?'EDIT EXISTING ACTIVITY':'VIEW ACTIVITY'}</small><h2>{exists?row.item:'New Cost Down Item'}</h2></div><button type="button" onClick={close}><X/></button></div><div className="modal-body">{error&&<p className="notice" role="alert">{error}</p>}
   <h3>Activity Details</h3>
   <div className="form-grid">
    {f('Department','department','text',departments)}

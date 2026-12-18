@@ -26,7 +26,17 @@ function collectSavings(rows, departments, selectedMonths) {
     }
   }
 
-  return [...byDepartment.values()].map(entry => ({
+  const entries = [...byDepartment.values()];
+  if (!entries.length || !selectedMonths.length) return [];
+
+  // Add the combined bar only after filtering, without changing the department catalog.
+  const combined = entries.reduce((total, entry) => {
+    total.target += entry.target;
+    total.actual += entry.actual;
+    return total;
+  }, { name: '', label: 'All Departments', target: 0, actual: 0 });
+
+  return [combined, ...entries].map(entry => ({
     ...entry,
     target: Math.round(entry.target * 100) / 100,
     actual: Math.round(entry.actual * 100) / 100,

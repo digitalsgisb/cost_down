@@ -113,6 +113,10 @@ td.activity-actions { background: #fff; }
   .activity-actions { position: sticky; right: 0; z-index: 1; }
 }
 
+.modal-head > div { min-width: 0; }
+.modal-head h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal-head > button { flex-shrink: 0; }
+
 /* Keep change feedback in view even at the bottom of a long register. */
 .write-notice {
   position: fixed;
